@@ -1,0 +1,558 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body,
+        html,
+        svg:not(:root) {
+            overflow: hidden
+        }
+
+        button,
+        hr,
+        input {
+            overflow: visible
+        }
+
+        audio,
+        canvas,
+        progress,
+        video {
+            display: inline-block
+        }
+
+        progress,
+        sub,
+        sup {
+            vertical-align: baseline
+        }
+
+        [type=checkbox],
+        [type=radio],
+        legend {
+            box-sizing: border-box;
+            padding: 0
+        }
+
+        html {
+            line-height: 1.15;
+            -ms-text-size-adjust: 100%;
+            -webkit-text-size-adjust: 100%
+        }
+
+        body {
+            background-color: #000;
+            margin: 0;
+            padding: 0;
+            height: 100%
+        }
+
+        article,
+        aside,
+        details,
+        figcaption,
+        figure,
+        footer,
+        header,
+        main,
+        menu,
+        nav,
+        section {
+            display: block
+        }
+
+        h1 {
+            font-size: 2em;
+            margin: .67em 0
+        }
+
+        figure {
+            margin: 1em 40px
+        }
+
+        hr {
+            box-sizing: content-box;
+            height: 0
+        }
+
+        code,
+        kbd,
+        pre,
+        samp {
+            font-family: monospace, monospace;
+            font-size: 1em
+        }
+
+        a {
+            background-color: transparent;
+            -webkit-text-decoration-skip: objects
+        }
+
+        abbr[title] {
+            border-bottom: none;
+            text-decoration: underline;
+            text-decoration: underline dotted
+        }
+
+        b,
+        strong {
+            font-weight: bolder
+        }
+
+        dfn {
+            font-style: italic
+        }
+
+        mark {
+            background-color: #ff0;
+            color: #000
+        }
+
+        small {
+            font-size: 80%
+        }
+
+        sub,
+        sup {
+            font-size: 75%;
+            line-height: 0;
+            position: relative
+        }
+
+        sub {
+            bottom: -.25em
+        }
+
+        sup {
+            top: -.5em
+        }
+
+        audio:not([controls]) {
+            display: none;
+            height: 0
+        }
+
+        img {
+            border-style: none
+        }
+
+        button,
+        input,
+        optgroup,
+        select,
+        textarea {
+            font-family: sans-serif;
+            font-size: 100%;
+            line-height: 1.15;
+            margin: 0
+        }
+
+        button,
+        select {
+            text-transform: none
+        }
+
+        [type=reset],
+        [type=submit],
+        button,
+        html [type=button] {
+            -webkit-appearance: button
+        }
+
+        [type=button]::-moz-focus-inner,
+        [type=reset]::-moz-focus-inner,
+        [type=submit]::-moz-focus-inner,
+        button::-moz-focus-inner {
+            border-style: none;
+            padding: 0
+        }
+
+        [type=button]:-moz-focusring,
+        [type=reset]:-moz-focusring,
+        [type=submit]:-moz-focusring,
+        button:-moz-focusring {
+            outline: ButtonText dotted 1px
+        }
+
+        fieldset {
+            padding: .35em .75em .625em
+        }
+
+        legend {
+            color: inherit;
+            display: table;
+            max-width: 100%;
+            white-space: normal
+        }
+
+        textarea {
+            overflow: auto
+        }
+
+        [type=number]::-webkit-inner-spin-button,
+        [type=number]::-webkit-outer-spin-button {
+            height: auto
+        }
+
+        [type=search] {
+            -webkit-appearance: textfield;
+            outline-offset: -2px
+        }
+
+        [type=search]::-webkit-search-cancel-button,
+        [type=search]::-webkit-search-decoration {
+            -webkit-appearance: none
+        }
+
+        ::-webkit-file-upload-button {
+            -webkit-appearance: button;
+            font: inherit
+        }
+
+        summary {
+            display: list-item
+        }
+
+        .player-poster[data-poster] .play-wrapper[data-poster] {
+            height: 12.5% !important
+        }
+
+        [data-free-banner] {
+            position: fixed;
+            left: 15%;
+            bottom: 2.5px;
+            width: 70%;
+            z-index: 99999
+        }
+
+        div#m {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%
+        }
+
+        #m .container>a,
+        [data-free-close] {
+            text-decoration: none;
+            color: #fff
+        }
+
+        .poster-icon {
+            width: 90px
+        }
+
+        [data-free-banner] img {
+            width: 100%;
+            max-width: 468px
+        }
+
+        .fullscreen [data-free-banner] img {
+            max-width: 50%
+        }
+
+        #m .container>a {
+            position: fixed;
+            top: 1em;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+            font-size: 18px
+        }
+
+        @media all and (max-width:991px) and (orientation:landscape) {
+            video {
+                object-fit: fill
+            }
+        }
+
+        .media-control[data-media-control] .media-control-background[data-background] {
+            display: none !important;
+            transition: none !important;
+            background: 0 0 !important
+        }
+
+        .media-control[data-media-control] .media-control-layer[data-controls] {
+            transition: none !important;
+            height: 30px !important
+        }
+
+        .refresh-button {
+            font-family: 'Lucida Sans Unicode', sans-serif;
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(0, 0, 0, .5);
+            color: #fff;
+            border: none;
+            border-radius: .5rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            padding: .4rem .8rem;
+            font-weight: 700;
+            font-size: .95rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, .6);
+            transition: all .3s ease;
+            z-index: 10;
+            text-align: center
+        }
+
+        .player-container:hover .refresh-button {
+            top: 1.5rem
+        }
+
+        .refresh-button:hover {
+            background-color: rgba(17, 24, 39, .5);
+            box-shadow: 0 0 10px #000;
+            transition: all .5s ease
+        }
+
+        .refresh-button svg {
+            width: 1em;
+            height: 1em;
+            fill: currentColor
+        }
+
+        .player-container {
+            width: 100%;
+            height: 100vh;
+            transition: height .3s ease
+        }
+
+        #main-player {
+            height: 100%
+        }
+
+        #source-buttons {
+            width: 100%;
+            height: 5%;
+            background-color: #0a0a0a;
+            padding: 5px 0;
+            text-align: center;
+            box-sizing: border-box;
+            display: none;
+            z-index: 999
+        }
+
+        .source-button {
+            background-color: #333;
+            color: #fff;
+            border: 1px solid #555;
+            border-radius: 5px;
+            padding: 8px 15px;
+            margin: 2px 5px;
+            cursor: pointer;
+            font-family: sans-serif;
+            font-size: 14px;
+            transition: background-color .3s ease
+        }
+
+        .source-button:hover {
+            background-color: #555
+        }
+
+        .source-button.active {
+            background-color: #26e339;
+            color: #000;
+            font-weight: 700;
+            border-color: #26e339
+        }
+    </style>
+    <script charset="UTF-8" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script charset="UTF-8" src="https://cdn.jsdelivr.net/gh/clappr/clappr@latest/dist/clappr.min.js"></script>
+    <script charset="UTF-8" src="https://cdn.jsdelivr.net/npm/level-selector/dist/level-selector.min.js"></script>
+</head>
+
+<body>
+    <div class="embed-responsive embed-responsive-16by9 player-container">
+        <button class="refresh-button" onclick="location.reload()">
+            <svg viewBox="0 0 24 24">
+                <path
+                    d="M17.65 6.35A7.95 7.95 0 0012 4V1L7 6l5 5V7a6 6 0 015.65 8.35c-.3.66-.95 1.65-1.65 2.3l1.45 1.45A7.938 7.938 0 0020 12c0-2.21-.9-4.21-2.35-5.65zM6.35 17.65A7.95 7.95 0 0012 20v3l5-5-5-5v3a6 6 0 01-5.65-8.35c.3-.66.95-1.65 1.65-2.3L6.55 4.55A7.938 7.938 0 004 12c0 2.21.9 4.21 2.35 5.65z" />
+            </svg>
+            Yenile
+        </button>
+        <div class="embed-responsive-item" id="main-player"></div>
+    </div>
+    <script>
+        const teletv = "teletv15.top";
+        const videoIdFromUrl = "bein-sports-1";
+        const config = {
+            videoId: videoIdFromUrl,
+            watermarkUrl: "assets/img/player_logo6880e9b99a_f2.png"
+        };
+        const playerContainer = document.getElementById("main-player");
+        let mainStreamUrl = null;
+        let player = null;
+
+        const HelloWorldPlugin = Clappr.UIContainerPlugin.extend({
+            name: "hello_world_plugin",
+            initialize: function () {
+                this.messages = this.options.helloWorldMessages || [];
+                this.$el = $("<div></div>");
+                this.$el.addClass("hello-world-plugin");
+                this.$el.css({ position: "absolute", width: "100%", height: "100%", "pointer-events": "none" });
+                this.messageElements = [];
+            },
+            bindEvents() {
+                this.listenTo(this.container, Clappr.Events.CONTAINER_PLAY, this.render);
+                this.listenTo(this.container, Clappr.Events.CONTAINER_STOP, this.clearMessages);
+            },
+            render: function () {
+                this.$el.empty();
+                this.messageElements = [];
+                this.messages.forEach((e => {
+                    const n = document.createElement("div");
+                    n.innerHTML = e.text;
+                    n.id = e.id;
+                    const t = e["inset-inline-end"] || e.right || "0px";
+                    const i = e.top || "5%";
+                    Object.assign(n.style, {
+                        position: "absolute",
+                        fontSize: e.fontSize || "2vw",
+                        color: e.color || "white",
+                        backgroundColor: e.backgroundColor || "rgba(0, 0, 0, 0.5)",
+                        padding: e.padding || "0.5em",
+                        borderRadius: "3px",
+                        maxWidth: "90%",
+                        wordWrap: "break-word",
+                        textAlign: "center",
+                        pointerEvents: "auto",
+                        top: i,
+                        right: t,
+                        left: e.left,
+                        bottom: e.bottom,
+                        zIndex: 10
+                    });
+                    this.messageElements.push(n);
+                    this.$el.append(n);
+                }));
+                if (this.container && this.container.$el && this.container.$el[0]) {
+                    this.container.$el[0].appendChild(this.$el[0]);
+                }
+                return this;
+            },
+            clearMessages: function () {
+                this.messageElements.forEach((e => {
+                    if (e && e.parentNode) e.parentNode.removeChild(e);
+                }));
+                this.messageElements = [];
+            }
+        });
+
+        function showStatus(e) {
+            playerContainer.innerHTML = `<h2 style='color:white;text-align:center;margin-top:20px'>${e}</h2>`;
+        }
+
+        function startMainPlayer() {
+            if (!mainStreamUrl) {
+                showStatus("Geçerli bir yayın URL'si bulunamadı.");
+                return;
+            }
+            const e = {
+                back_to_live: "canlı yayına dön",
+                default_error_message: "Yayında sorun var. Lütfen başka bir kaynak deneyin.",
+                default_error_title: "Hata!",
+                disabled: "Engelli",
+                live: "canlı",
+                playback_not_supported: "Tarayıcınız bu videoyu oynatma desteğine sahip değil. Lütfen farklı bir tarayıcı ile deneyin."
+            };
+            player = new Clappr.Player({
+                source: mainStreamUrl,
+                parentId: "#main-player",
+                language: "tr-TR",
+                strings: { tr: e, "tr-TR": e },
+                autoPlay: true,
+                width: "100%",
+                height: "100%",
+                mimeType: "application/x-mpegURL",
+                plugins: [LevelSelector, HelloWorldPlugin],
+                helloWorldMessages: [{ id: "1", text: "X hesabımız : @mactadi", top: "0", right: "0", fontSize: "1.1vw", color: "white", padding: "0.5%", backgroundColor: "black" }],
+                mediacontrol: { seekbar: "#26e339", buttons: "#FFFFFF" }
+            });
+            setupMobileFullscreen();
+        }
+
+        function setupMobileFullscreen() {
+            if (player && /Android|webOS|iPhone|iPad|iPod|Opera Mini/i.test(navigator.userAgent)) {
+                player.on(Clappr.Events.PLAYER_FULLSCREEN, function (e) {
+                    console.log(`Fullscreen changed: ${e}`);
+                    if (e) {
+                        try {
+                            if (screen.orientation && typeof screen.orientation.lock === "function") {
+                                screen.orientation.lock("landscape").catch(function (err) {
+                                    console.log("Screen orientation lock failed: " + err);
+                                });
+                            } else if (screen.lockOrientation) {
+                                screen.lockOrientation("landscape");
+                            } else if (screen.mozLockOrientation) {
+                                screen.mozLockOrientation("landscape");
+                            } else if (screen.msLockOrientation) {
+                                screen.msLockOrientation("landscape");
+                            }
+                        } catch (err) {
+                            console.log("Error attempting to lock orientation: " + err);
+                        }
+                    } else {
+                        try {
+                            if (screen.orientation && typeof screen.orientation.unlock === "function") {
+                                screen.orientation.unlock();
+                            } else if (screen.unlockOrientation) {
+                                screen.unlockOrientation();
+                            } else if (screen.mozLockOrientation) {
+                                screen.mozLockOrientation();
+                            } else if (screen.msLockOrientation) {
+                                screen.msLockOrientation();
+                            }
+                        } catch (err) {
+                            console.log("Error attempting to unlock orientation: " + err);
+                        }
+                    }
+                });
+            }
+        }
+
+        async function initializePlayer() {
+            if (config.videoId) {
+                try {
+                    const e = await fetch(`https://${teletv}/load/yayinlink.php?id=${encodeURIComponent(config.videoId)}`);
+                    if (!e.ok) throw new Error("Analytics API hatası");
+                    const n = (await e.json()).deismackanal || "";
+                    if (n && n.includes("m3u8")) {
+                        mainStreamUrl = n;
+                    } else {
+                        const payload = { AppId: "5000", AppVer: "1", VpcVer: "1.0.12", Language: "en", Token: "", VideoId: config.videoId };
+                        const res = await fetch("https://streamsport365.com/cinema", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json", Accept: "*/*" },
+                            body: JSON.stringify(payload)
+                        });
+                        if (!res.ok) throw new Error("Cinema API hatası");
+                        const t = await res.json();
+                        if (!t.URL) {
+                            showStatus("Yayın bulunamadı");
+                            return;
+                        }
+                        mainStreamUrl = t.URL;
+                    }
+                    startMainPlayer();
+                } catch (err) {
+                    console.error("Yayın alınırken hata oluştu:", err);
+                    showStatus("Yayın hatası");
+                }
+            } else {
+                showStatus("ID eksik");
+            }
+        }
+
+        initializePlayer();
+    </script>
+</body>
+
+</html>
