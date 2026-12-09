@@ -1,1 +1,0 @@
-# ahmetinonu.github.io
